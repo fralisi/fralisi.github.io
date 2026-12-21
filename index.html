@@ -325,11 +325,11 @@
 
     /* Reviews */
     .reviews { background: var(--soft); }
-    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
-    .reviews-grid:not(:has(.review)) { display: none; }
-    /* Until the first review is published, only a compact "Leave a review" box is shown. */
-    .reviews:not(:has(.review)) { padding-top: 0; }
-    .reviews:not(:has(.review)) .section-head { display: none; }
+    .reviews-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; }
+    .reviews-grid > .review { flex: 1 1 300px; max-width: 640px; }
+    /* The reviews section stays hidden until it contains at least one published review. */
+    .reviews:not(:has(.review)) { display: none; }
+    .leave-review { padding-top: 0; background: var(--soft); }
     .review {
       display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 30px 28px;
       border: 1px solid var(--line); border-radius: var(--radius); background: #fff;
@@ -337,6 +337,7 @@
     .review-stars { display: flex; gap: 3px; color: #f59e0b; }
     .review-stars svg { width: 18px; height: 18px; }
     .review blockquote { flex: 1; margin: 0; color: var(--ink); }
+    .review blockquote p:last-child { margin-bottom: 0; }
     .review figcaption strong { display: block; color: var(--ink); }
     .review figcaption span { font-size: .88rem; color: var(--muted); }
     .review-form-card { max-width: 760px; margin: 0 auto; }
@@ -521,7 +522,7 @@
       .hero-grid { gap: 72px; }
       .portrait { width: min(360px, 82%); }
       .about-grid { gap: 28px; }
-      .reviews-grid { grid-template-columns: 1fr; }
+      .reviews-grid > .review { flex-basis: 100%; }
       .obstacle-grid { grid-template-columns: 1fr 1fr; }
       .obstacle-answer { grid-template-columns: 1fr; padding: 32px; }
       .book-info { position: static; }
@@ -760,6 +761,38 @@
       </div>
     </section>
 
+    <!-- Reviews -->
+    <section id="reviews" class="reviews">
+      <div class="container">
+        <div class="section-head center reveal">
+          <span class="eyebrow">Reviews</span>
+          <h2>What my clients say.</h2>
+          <p>Real feedback from the people I coach and mentor – published only with their permission.</p>
+        </div>
+
+        <!-- Published reviews. The whole section stays hidden until the grid contains at least one review.
+             To publish a review you have permission to share, copy the template, fill it in and remove the comment markers.
+             Keep the number of star icons equal to the rating. See README. -->
+        <div class="reviews-grid">
+          <!--
+          <figure class="review reveal">
+            <div class="review-stars" role="img" aria-label="Rated 5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+            <blockquote>"Review text, exactly as the client wrote it."</blockquote>
+            <figcaption><strong>Name or initials</strong><span>Role or headline</span></figcaption>
+          </figure>
+          -->
+          <figure class="review reveal">
+            <div class="review-stars" role="img" aria-label="Rated 5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+            <blockquote>
+              <p>"Francesca has been an incredible mentor throughout my career journey. Through our coaching sessions, she helped me navigate my career progression in Big Tech, better position myself for new opportunities, and develop a stronger understanding of professional behaviors and communication.</p>
+              <p>Her feedback was always thoughtful and constructive, and she consistently provided practical guidance on how to showcase my strengths and make an impact. I’m incredibly grateful for her support and the difference she has made in my professional development. I would highly recommend her!"</p>
+            </blockquote>
+            <figcaption><strong>Isabella Chohfi</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Booking -->
     <section id="book">
       <div class="container book-grid">
@@ -929,28 +962,9 @@
       </div>
     </section>
 
-    <!-- Reviews -->
-    <section id="reviews" class="reviews">
+    <!-- Leave a review -->
+    <section id="leave-review" class="leave-review">
       <div class="container">
-        <div class="section-head center reveal">
-          <span class="eyebrow">Reviews</span>
-          <h2>What my clients say.</h2>
-          <p>Real feedback from the people I coach and mentor – published only with their permission.</p>
-        </div>
-
-        <!-- Published reviews. The grid stays hidden until it contains at least one review.
-             To publish a review you have permission to share, copy the template, fill it in and remove the comment markers.
-             Keep the number of star icons equal to the rating. See README. -->
-        <div class="reviews-grid">
-          <!--
-          <figure class="review reveal">
-            <div class="review-stars" role="img" aria-label="Rated 5 out of 5"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
-            <blockquote>"Review text, exactly as the client wrote it."</blockquote>
-            <figcaption><strong>Name or initials</strong><span>Role or headline</span></figcaption>
-          </figure>
-          -->
-        </div>
-
         <div class="form-card review-form-card reveal">
           <div class="form-card-head">
             <strong>Leave a review</strong>
